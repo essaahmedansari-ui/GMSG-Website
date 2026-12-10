@@ -1927,11 +1927,12 @@
     const sorted = CROSS_ASSET_POSTS.slice().sort((x, y) => y.date.localeCompare(x.date));
     block('ca-december', 'Latest', 'December 2026', sorted.filter(p => p.group === 'december'));
     block('ca-historical', 'Archive', 'Historical', sorted.filter(p => p.group !== 'december'));
-    const m = document.getElementById('caModal');
-    if (m) {
-      m.addEventListener('click', e => { if (e.target === m) caClose(); });
-      document.getElementById('caModalClose').addEventListener('click', caClose);
-    }
+    // Delegated, because the modal markup is loaded after this script runs
+    document.addEventListener('click', e => {
+      const m = document.getElementById('caModal');
+      if (!m || !m.classList.contains('open')) return;
+      if (e.target === m || (e.target.closest && e.target.closest('#caModalClose'))) caClose();
+    });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('caModal').classList.contains('open')) caClose(); });
   }
   renderCrossAssets();
