@@ -1909,7 +1909,7 @@
       c.setAttribute('aria-label', 'Open full post: ' + p.title);
       const bn = mk('report-banner');
       // Only the newest post gets a tag
-      if (p === newest) { const tag = mk('report-tag new-tag', 'span'); tag.textContent = 'Newest'; bn.appendChild(tag); }
+      if (p === newest) { const tag = mk('report-tag new-tag', 'span'); tag.textContent = 'Latest \u00b7 New'; bn.appendChild(tag); }
       const per = mk('report-period'); per.textContent = p.dateLabel;
       const sm = document.createElement('small'); sm.textContent = p.author; per.appendChild(sm);
       const li = mk('ca-li', 'a'); li.href = p.url; li.target = '_blank'; li.rel = 'noopener noreferrer'; li.title = 'View post on LinkedIn'; li.setAttribute('aria-label', 'View post on LinkedIn'); li.innerHTML = CA_LI_SVG;
