@@ -716,6 +716,12 @@
     .ca-modal-title { font-size: 18px; }
   }
 
+  /* Team page: main group headings (sector labels stay small as sub-headings) */
+  .team-heading { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--dark-blue); line-height: 1.2; margin-bottom: 18px; }
+  .team-heading::after { content: ''; display: block; width: 32px; height: 3px; background: var(--red); border-radius: 2px; margin-top: 8px; }
+  .sector-pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; align-items: start; }
+  .sector-pair .member-grid-sector { grid-template-columns: 1fr; }
+
 </style>
 </head>
 <body>
@@ -1338,7 +1344,7 @@
 
           <!-- Leadership row: Liana -->
           <div class="analyst-cohort-grid" style="margin-bottom:40px;">
-            <div class="sector-group"><p class="sector-group-label">Research Leadership</p>
+            <div class="sector-group"><p class="team-heading">Research Leadership</p>
           <div class="member-grid member-grid-2 leadership-grid">
             <div class="member-card">
               <div class="member-photo-wrap">
@@ -1369,7 +1375,7 @@
             </div>
           </div></div><!-- /sector-group -->
 
-            <div class="sector-group"><p class="sector-group-label">Research and Operations Leads</p>
+            <div class="sector-group"><p class="team-heading">Research and Operations Leads</p>
           <div class="member-grid member-grid-2 leadership-grid">
             <div class="member-card">
               <div class="member-photo-wrap">
@@ -1399,7 +1405,7 @@
 
 
           <!-- Cross-Asset Analysts -->
-          <p style="font-family:'DM Mono',monospace; font-size:10px; color:var(--red); letter-spacing:0.18em; text-transform:uppercase; margin-bottom:14px;">Cross-Asset Analysts</p>
+          <p class="team-heading">Cross-Asset Analysts</p>
           <div class="member-grid member-grid-3 leadership-grid" style="margin-bottom:40px;">
             <div class="member-card">
               <div class="member-photo-wrap">
@@ -1438,7 +1444,7 @@
           </div>
 
           <!-- Analysts grid -->
-          <p style="font-family:'DM Mono',monospace; font-size:10px; color:var(--red); letter-spacing:0.18em; text-transform:uppercase; margin-bottom:14px;">Analyst Cohort</p>
+          <p class="team-heading">Analyst Cohort</p>
 
           
           <div class="analyst-cohort-grid">
@@ -1472,6 +1478,7 @@
 
           </div><!-- /member-grid --></div><!-- /sector-group -->
 
+          <div class="sector-pair">
           <div class="sector-group"><p class="sector-group-label">Equities</p>
           <div class="member-grid-sector">
 
@@ -1507,6 +1514,7 @@
             </div>
 
           </div><!-- /member-grid --></div><!-- /sector-group -->
+          </div><!-- /sector-pair -->
 
           <div class="sector-group"><p class="sector-group-label">Commodities</p>
           <div class="member-grid-sector">
