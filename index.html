@@ -678,8 +678,8 @@
   .ca-more { color: var(--red); font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; transition: color 0.2s; }
   .ca-card:hover .ca-more { color: var(--burgundy); }
   /* Cross-Assets cards reuse the Reports banner look */
-  .ca-card .report-banner { min-height: 150px; padding: 24px 26px; }
-  .ca-card .report-period { font-size: 22px; }
+  .ca-card .report-banner { min-height: 130px; padding: 24px 26px; }
+  .ca-card .report-period { font-size: 22px; margin-top: auto; }
   .ca-card .report-title { font-size: 17px; }
 
 
@@ -1908,12 +1908,13 @@
       const c = mk('ca-card', 'article'); c.tabIndex = 0;
       c.setAttribute('aria-label', 'Open full post: ' + p.title);
       const bn = mk('report-banner');
-      const tag = mk('report-tag', 'span'); tag.textContent = 'Chart of the Week';
+      // Only the newest post gets a tag
+      if (p === newest) { const tag = mk('report-tag new-tag', 'span'); tag.textContent = 'Newest'; bn.appendChild(tag); }
       const per = mk('report-period'); per.textContent = p.dateLabel;
       const sm = document.createElement('small'); sm.textContent = p.author; per.appendChild(sm);
       const li = mk('ca-li', 'a'); li.href = p.url; li.target = '_blank'; li.rel = 'noopener noreferrer'; li.title = 'View post on LinkedIn'; li.setAttribute('aria-label', 'View post on LinkedIn'); li.innerHTML = CA_LI_SVG;
       li.addEventListener('click', e => e.stopPropagation());
-      bn.appendChild(tag); bn.appendChild(per); bn.appendChild(li); c.appendChild(bn);
+      bn.appendChild(per); bn.appendChild(li); c.appendChild(bn);
       const b = mk('report-body');
       const t = mk('report-title', 'h3'); t.textContent = p.title;
       const s = mk('report-desc', 'p'); s.textContent = p.summary;
@@ -1936,6 +1937,7 @@
       const g = mk('ca-grid'); list.forEach(p => g.appendChild(card(p))); el.appendChild(g);
     }
     const sorted = CROSS_ASSET_POSTS.slice().sort((x, y) => y.date.localeCompare(x.date));
+    const newest = sorted[0];
     block('ca-december', 'Latest', 'December 2026', sorted.filter(p => p.group === 'december'));
     block('ca-historical', 'Archive', 'Historical', sorted.filter(p => p.group !== 'december'));
     // Delegated, because the modal markup is loaded after this script runs
