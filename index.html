@@ -671,19 +671,17 @@
   .ca-card { background: var(--white); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
   .ca-card:hover, .ca-card:focus-visible { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(30,41,59,0.1); }
   .ca-card:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
-  .ca-thumb { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--white); border-bottom: 1px solid var(--border); overflow: hidden; }
-  .ca-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
   .ca-li { position: absolute; bottom: 8px; right: 8px; width: 28px; height: 28px; border-radius: 4px; background: rgba(10, 102, 194, 0.9); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.2s ease; text-decoration: none; }
   .ca-li svg { width: 14px; height: 14px; fill: var(--white); }
   .ca-card:hover .ca-li, .ca-card:focus-within .ca-li { opacity: 1; }
   @media (hover: none) { .ca-li { opacity: 1; } }
-  .ca-body { padding: 20px 22px 18px; display: flex; flex-direction: column; flex: 1; }
-  .ca-summary { font-size: 13px; color: var(--mid-grey); line-height: 1.7; flex: 1; margin-bottom: 18px; }
-  .ca-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 14px; border-top: 1px solid var(--border); }
-  .ca-author { font-size: 12px; font-weight: 600; color: var(--dark-blue); line-height: 1.3; }
-  .ca-date { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--mid-grey); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 3px; }
   .ca-more { color: var(--red); font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; transition: color 0.2s; }
   .ca-card:hover .ca-more { color: var(--burgundy); }
+  /* Cross-Assets cards reuse the Reports banner look */
+  .ca-card .report-banner { min-height: 150px; padding: 24px 26px; }
+  .ca-card .report-period { font-size: 22px; }
+  .ca-card .report-title { font-size: 17px; }
+
 
   .ca-modal { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.75); align-items: center; justify-content: center; padding: 20px; }
   .ca-modal.open { display: flex; }
@@ -1909,16 +1907,21 @@
     function card(p) {
       const c = mk('ca-card', 'article'); c.tabIndex = 0;
       c.setAttribute('aria-label', 'Open full post: ' + p.title);
-      const th = mk('ca-thumb'); const im = document.createElement('img'); im.src = p.image; im.alt = p.title; im.loading = 'lazy'; th.appendChild(im);
+      const bn = mk('report-banner');
+      const tag = mk('report-tag', 'span'); tag.textContent = 'Chart of the Week';
+      const per = mk('report-period'); per.textContent = p.dateLabel;
+      const sm = document.createElement('small'); sm.textContent = p.author; per.appendChild(sm);
       const li = mk('ca-li', 'a'); li.href = p.url; li.target = '_blank'; li.rel = 'noopener noreferrer'; li.title = 'View post on LinkedIn'; li.setAttribute('aria-label', 'View post on LinkedIn'); li.innerHTML = CA_LI_SVG;
       li.addEventListener('click', e => e.stopPropagation());
-      th.appendChild(li); c.appendChild(th);
-      const b = mk('ca-body');
-      const s = mk('ca-summary', 'p'); s.textContent = p.summary; b.appendChild(s);
-      const f = mk('ca-foot'); const who = document.createElement('div');
-      const a = mk('ca-author'); a.textContent = p.author; const d = mk('ca-date'); d.textContent = p.dateLabel; who.appendChild(a); who.appendChild(d);
-      const more = mk('ca-more', 'span'); more.textContent = 'Read post →';
-      f.appendChild(who); f.appendChild(more); b.appendChild(f); c.appendChild(b);
+      bn.appendChild(tag); bn.appendChild(per); bn.appendChild(li); c.appendChild(bn);
+      const b = mk('report-body');
+      const t = mk('report-title', 'h3'); t.textContent = p.title;
+      const s = mk('report-desc', 'p'); s.textContent = p.summary;
+      const meta = mk('report-meta'); const chips = mk('report-topics');
+      const chip = mk('topic-chip', 'span'); chip.textContent = 'Cross-Asset'; chips.appendChild(chip);
+      const more = mk('ca-more', 'span'); more.textContent = 'Read post \u2192';
+      meta.appendChild(chips); meta.appendChild(more);
+      b.appendChild(t); b.appendChild(s); b.appendChild(meta); c.appendChild(b);
       c.addEventListener('click', () => caOpen(p, c));
       c.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === c) { e.preventDefault(); caOpen(p, c); } });
       return c;
