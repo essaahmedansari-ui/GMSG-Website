@@ -1891,9 +1891,18 @@
   }
 
 
+  var novemberReportUrl = null;
   function openNovemberReportPreview() {
     var modal = document.getElementById('reportPreviewModalNovember');
+    var frame = document.getElementById('novemberPreviewFrame');
     if (modal) modal.classList.add('open');
+    if (frame && !frame.getAttribute('src')) {
+      if (novemberReportUrl) { frame.setAttribute('src', novemberReportUrl); return; }
+      fetch('reports/GMSG_November_2026_A_Month_Decided_at_the_Ballot_Box.pdf').then(function(r) { return r.blob(); }).then(function(b) {
+        novemberReportUrl = URL.createObjectURL(new Blob([b], { type: 'application/pdf' }));
+        frame.setAttribute('src', novemberReportUrl);
+      }).catch(function() { frame.setAttribute('src', 'reports/GMSG_November_2026_A_Month_Decided_at_the_Ballot_Box.pdf'); });
+    }
   }
 
   function closeNovemberReportPreview() {
@@ -1901,9 +1910,18 @@
     if (modal) modal.classList.remove('open');
   }
 
+  var octoberReportUrl = null;
   function openOctoberReportPreview() {
     var modal = document.getElementById('reportPreviewModalOctober');
+    var frame = document.getElementById('octoberPreviewFrame');
     if (modal) modal.classList.add('open');
+    if (frame && !frame.getAttribute('src')) {
+      if (octoberReportUrl) { frame.setAttribute('src', octoberReportUrl); return; }
+      fetch('reports/GMSG_October_2026_Oil_Surges_AI_Stumbles_Investors_Seek_Safety.pdf').then(function(r) { return r.blob(); }).then(function(b) {
+        octoberReportUrl = URL.createObjectURL(new Blob([b], { type: 'application/pdf' }));
+        frame.setAttribute('src', octoberReportUrl);
+      }).catch(function() { frame.setAttribute('src', 'reports/GMSG_October_2026_Oil_Surges_AI_Stumbles_Investors_Seek_Safety.pdf'); });
+    }
   }
 
   function closeOctoberReportPreview() {
@@ -2267,7 +2285,7 @@
         <button class="preview-modal-close" onclick="closeOctoberReportPreview()">&times;</button>
       </div>
       <div class="preview-modal-body">
-        <iframe src="reports/GMSG_October_2026_Oil_Surges_AI_Stumbles_Investors_Seek_Safety.pdf" title="October 2026 report preview" allowfullscreen></iframe>
+        <iframe id="octoberPreviewFrame" title="October 2026 report preview" allowfullscreen></iframe>
       </div>
       <div class="preview-modal-footer">
         <p>Volume I, Issue IX &mdash; October 2026</p>
@@ -2293,7 +2311,7 @@
         <button class="preview-modal-close" onclick="closeNovemberReportPreview()">&times;</button>
       </div>
       <div class="preview-modal-body">
-        <iframe src="reports/GMSG_November_2026_A_Month_Decided_at_the_Ballot_Box.pdf" title="November 2026 report preview" allowfullscreen></iframe>
+        <iframe id="novemberPreviewFrame" title="November 2026 report preview" allowfullscreen></iframe>
       </div>
       <div class="preview-modal-footer">
         <p>Volume I, Issue X &mdash; November 2026</p>
