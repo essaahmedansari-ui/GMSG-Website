@@ -963,10 +963,62 @@
           </div>
         </div>
         <div class="reports-grid">
-          <!-- SEPTEMBER 2026 — Latest Featured Report -->
+          <!-- NOVEMBER 2026 — Latest Featured Report -->
           <div class="report-card featured">
             <div class="report-banner">
               <span class="report-tag new-tag">Latest · New</span>
+              <div class="report-period">November 2026<small>Volume I, Issue X</small></div>
+            </div>
+            <div class="report-body">
+              <h3 class="report-title">A Month Decided at the Ballot Box</h3>
+              <p class="report-desc">Our November institutional macro report examines a month shaped by the U.S. midterm elections and shifting expectations around AI, energy, and monetary policy. Despite resilient economic growth, persistent inflation kept central banks hawkish, while markets reassessed the outlook for rate cuts. Equity performance diverged sharply as technology stocks weakened, with the S&amp;P 500 falling more than its equal-weight counterpart. In fixed income, declining sovereign yields contrasted with widening high-yield credit spreads, reflecting growing selectivity among investors. Meanwhile, easing geopolitical risk premiums drove a broad commodity selloff, while dollar strength weighed on major currencies. Across alternatives, private capital continued shifting toward hard assets as investors reassessed valuations and portfolio diversification heading into 2027.</p>
+              <div class="report-meta">
+                <div class="report-topics">
+                  <span class="topic-chip">Economics</span><span class="topic-chip">Equities</span><span class="topic-chip">Fixed Income</span><span class="topic-chip">Commodities</span><span class="topic-chip">FX</span><span class="topic-chip">Alternatives</span>
+                </div>
+                <div class="report-actions">
+                  <a href="#" class="report-preview-btn" onclick="openNovemberReportPreview(); return false;">
+                    <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                    Preview
+                  </a>
+                  <a href="reports/GMSG_November_2026_A_Month_Decided_at_the_Ballot_Box.pdf" class="report-dl" download>
+                    <svg width="14" height="14" fill="none" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M7 2v7m0 0l-2.5-2.5M7 9l2.5-2.5M3 12h8"/></svg>
+                    Download PDF
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- OCTOBER 2026 — Previous Report -->
+          <div class="report-card">
+            <div class="report-banner">
+              <span class="report-tag" style="background:#1E293B;">October 2026</span>
+              <div class="report-period">October 2026<small>Volume I, Issue IX</small></div>
+            </div>
+            <div class="report-body">
+              <h3 class="report-title">Oil Surges, AI Stumbles, Investors Seek Safety</h3>
+              <p class="report-desc">Our October institutional macro report examines a month defined by an oil shock and a reassessment of AI-driven valuations. Middle East supply disruptions pushed Brent crude above $117 per barrel, reigniting inflation concerns and prompting the Bank of Canada to raise rates while other major central banks held steady. Equity markets experienced a sharp rotation as investors questioned the ability of AI-related spending to generate sustainable cash flows, triggering a selloff in technology and semiconductor stocks. Meanwhile, capital shifted toward government bonds, mortgage-backed securities, and select international equities, as credit spreads widened and distressed lending increased. Energy outperformed across commodities, while currency markets reflected renewed dollar weakness and European fiscal uncertainty.</p>
+              <div class="report-meta">
+                <div class="report-topics">
+                  <span class="topic-chip">Economics</span><span class="topic-chip">Equities</span><span class="topic-chip">Fixed Income</span><span class="topic-chip">Commodities</span><span class="topic-chip">FX</span><span class="topic-chip">Alternatives</span>
+                </div>
+                <div class="report-actions">
+                  <a href="#" class="report-preview-btn" onclick="openOctoberReportPreview(); return false;">
+                    <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                    Preview
+                  </a>
+                  <a href="reports/GMSG_October_2026_Oil_Surges_AI_Stumbles_Investors_Seek_Safety.pdf" class="report-dl" download>
+                    <svg width="14" height="14" fill="none" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M7 2v7m0 0l-2.5-2.5M7 9l2.5-2.5M3 12h8"/></svg>
+                    Download PDF
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- SEPTEMBER 2026 — Previous Report -->
+          <div class="report-card">
+            <div class="report-banner">
+              <span class="report-tag" style="background:#1E293B;">September 2026</span>
               <div class="report-period">September 2026<small>Volume I, Issue VIII</small></div>
             </div>
             <div class="report-body">
@@ -1838,6 +1890,45 @@
     if (modal) modal.classList.remove('open');
   }
 
+
+  var novemberReportUrl = null;
+  function openNovemberReportPreview() {
+    var modal = document.getElementById('reportPreviewModalNovember');
+    var frame = document.getElementById('novemberPreviewFrame');
+    if (modal) modal.classList.add('open');
+    if (frame && !frame.getAttribute('src')) {
+      if (novemberReportUrl) { frame.setAttribute('src', novemberReportUrl); return; }
+      fetch('reports/GMSG_November_2026_A_Month_Decided_at_the_Ballot_Box.pdf').then(function(r) { return r.blob(); }).then(function(b) {
+        novemberReportUrl = URL.createObjectURL(new Blob([b], { type: 'application/pdf' }));
+        frame.setAttribute('src', novemberReportUrl);
+      }).catch(function() { frame.setAttribute('src', 'reports/GMSG_November_2026_A_Month_Decided_at_the_Ballot_Box.pdf'); });
+    }
+  }
+
+  function closeNovemberReportPreview() {
+    var modal = document.getElementById('reportPreviewModalNovember');
+    if (modal) modal.classList.remove('open');
+  }
+
+  var octoberReportUrl = null;
+  function openOctoberReportPreview() {
+    var modal = document.getElementById('reportPreviewModalOctober');
+    var frame = document.getElementById('octoberPreviewFrame');
+    if (modal) modal.classList.add('open');
+    if (frame && !frame.getAttribute('src')) {
+      if (octoberReportUrl) { frame.setAttribute('src', octoberReportUrl); return; }
+      fetch('reports/GMSG_October_2026_Oil_Surges_AI_Stumbles_Investors_Seek_Safety.pdf').then(function(r) { return r.blob(); }).then(function(b) {
+        octoberReportUrl = URL.createObjectURL(new Blob([b], { type: 'application/pdf' }));
+        frame.setAttribute('src', octoberReportUrl);
+      }).catch(function() { frame.setAttribute('src', 'reports/GMSG_October_2026_Oil_Surges_AI_Stumbles_Investors_Seek_Safety.pdf'); });
+    }
+  }
+
+  function closeOctoberReportPreview() {
+    var modal = document.getElementById('reportPreviewModalOctober');
+    if (modal) modal.classList.remove('open');
+  }
+
   // Close modals on backdrop click
   document.addEventListener('click', function(e) {
     var modal = document.getElementById('reportPreviewModal');
@@ -1854,11 +1945,15 @@
     if (modalJl && e.target === modalJl) closeJulyReportPreview();
     var modalAg = document.getElementById('reportPreviewModalAugust');
     if (modalAg && e.target === modalAg) closeAugustReportPreview();
+    var modalOc = document.getElementById('reportPreviewModalOctober');
+    if (modalOc && e.target === modalOc) closeOctoberReportPreview();
+    var modalNv = document.getElementById('reportPreviewModalNovember');
+    if (modalNv && e.target === modalNv) closeNovemberReportPreview();
   });
 
   // Close modals on Escape key
   document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') { closeReportPreview(); closeMarchReportPreview(); closeAprilReportPreview(); closeMayReportPreview(); closeJuneReportPreview(); closeJulyReportPreview(); closeAugustReportPreview(); }
+    if (e.key === 'Escape') { closeReportPreview(); closeMarchReportPreview(); closeAprilReportPreview(); closeMayReportPreview(); closeJuneReportPreview(); closeJulyReportPreview(); closeAugustReportPreview(); closeOctoberReportPreview(); closeNovemberReportPreview(); }
   });
 
   function scrollToAbout() {
@@ -2174,6 +2269,58 @@
             Open in New Tab
           </a>
           <a href="https://drive.google.com/uc?export=download&id=1OYfLu-7m5u3XZybnjuX95A-dBfccwhIL" class="report-dl" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" fill="none" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M7 2v7m0 0l-2.5-2.5M7 9l2.5-2.5M3 12h8"/></svg>
+            Download PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ REPORT PREVIEW MODAL: OCTOBER ═══ -->
+  <div class="preview-modal" id="reportPreviewModalOctober">
+    <div class="preview-modal-inner">
+      <div class="preview-modal-header">
+        <h4>Oil Surges, AI Stumbles, Investors Seek Safety &mdash; October 2026</h4>
+        <button class="preview-modal-close" onclick="closeOctoberReportPreview()">&times;</button>
+      </div>
+      <div class="preview-modal-body">
+        <iframe id="octoberPreviewFrame" title="October 2026 report preview" allowfullscreen></iframe>
+      </div>
+      <div class="preview-modal-footer">
+        <p>Volume I, Issue IX &mdash; October 2026</p>
+        <div class="report-actions">
+          <a href="reports/GMSG_October_2026_Oil_Surges_AI_Stumbles_Investors_Seek_Safety.pdf" class="report-preview-btn" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>
+            Open in New Tab
+          </a>
+          <a href="reports/GMSG_October_2026_Oil_Surges_AI_Stumbles_Investors_Seek_Safety.pdf" class="report-dl" download>
+            <svg width="14" height="14" fill="none" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M7 2v7m0 0l-2.5-2.5M7 9l2.5-2.5M3 12h8"/></svg>
+            Download PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ REPORT PREVIEW MODAL: NOVEMBER ═══ -->
+  <div class="preview-modal" id="reportPreviewModalNovember">
+    <div class="preview-modal-inner">
+      <div class="preview-modal-header">
+        <h4>A Month Decided at the Ballot Box &mdash; November 2026</h4>
+        <button class="preview-modal-close" onclick="closeNovemberReportPreview()">&times;</button>
+      </div>
+      <div class="preview-modal-body">
+        <iframe id="novemberPreviewFrame" title="November 2026 report preview" allowfullscreen></iframe>
+      </div>
+      <div class="preview-modal-footer">
+        <p>Volume I, Issue X &mdash; November 2026</p>
+        <div class="report-actions">
+          <a href="reports/GMSG_November_2026_A_Month_Decided_at_the_Ballot_Box.pdf" class="report-preview-btn" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>
+            Open in New Tab
+          </a>
+          <a href="reports/GMSG_November_2026_A_Month_Decided_at_the_Ballot_Box.pdf" class="report-dl" download>
             <svg width="14" height="14" fill="none" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M7 2v7m0 0l-2.5-2.5M7 9l2.5-2.5M3 12h8"/></svg>
             Download PDF
           </a>
